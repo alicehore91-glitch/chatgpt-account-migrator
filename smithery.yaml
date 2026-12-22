@@ -1,0 +1,8 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  commandFunction: |-
+    () => ({ command: "node", args: ["bin/migrator.mjs", "mcp"] })

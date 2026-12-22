@@ -1,0 +1,42 @@
+{
+  "name": "chatgpt-account-migrator",
+  "version": "0.1.0",
+  "description": "Offline bilingual ChatGPT memory, instructions and project migration planner for CLI and MCP. · 遇见明天 AI / Meet Tomorrow AI",
+  "license": "MIT",
+  "author": "遇见明天 AI / Meet Tomorrow AI",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "chatgpt-account-migrator": "./bin/migrator.mjs"
+  },
+  "mcpName": "io.github.alicehore91-glitch/chatgpt-account-migrator",
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "server.json",
+    "glama.json",
+    "smithery.yaml",
+    "SECURITY.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ChatGPT",
+    "MCP",
+    "custom instructions",
+    "memory",
+    "projects",
+    "Codex",
+    "offline",
+    "换号搬家",
+    "记忆迁移",
+    "个性化指令",
+    "遇见明天 AI",
+    "Meet Tomorrow AI"
+  ]
+}

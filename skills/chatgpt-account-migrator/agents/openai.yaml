@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT Account Migrator · 遇见明天 AI / Meet Tomorrow AI"
+  short_description: "Offline ChatGPT memory, instructions & Projects migrator"
+  default_prompt: "Use $chatgpt-account-migrator to plan a local ChatGPT account migration, redact secrets, and build reviewable import batches."
