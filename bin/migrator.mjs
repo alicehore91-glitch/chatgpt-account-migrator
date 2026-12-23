@@ -48,11 +48,11 @@ async function readText() {
 function render(result) {
   if (result.migrationPackMarkdown) return result.migrationPackMarkdown
   if (result.prompt) return [result.safety, result.prompt, result.review].join('\n\n')
-  const { guides, keepExistingAccount, switchBilling, accountCheck } = result.links
-  const titles = english ? ['Guides', 'Keep an existing account', 'Switch billing', 'Optional account check'] :
-    ['指南', '保留原号与项目', '切换订阅渠道', '可选账号体检']
+  const { guides, keepExistingAccount, switchBilling } = result.links
+  const titles = english ? ['Guides', 'Keep an existing account', 'Switch billing'] :
+    ['指南', '保留原号与项目', '切换订阅渠道']
   return [...result.checklist.map(s => '- [ ] ' + s), '',
-    ...[guides, keepExistingAccount, switchBilling, accountCheck].map((url, i) => titles[i] + ' · ' + url)].join('\n')
+    ...[guides, keepExistingAccount, switchBilling].map((url, i) => titles[i] + ' · ' + url)].join('\n')
 }
 
 async function main() {
@@ -94,7 +94,7 @@ async function main() {
   if (command === 'build_migration_pack') args.text = await readText()
   const result = run(command, args)
   if (out) writePack(out, result.migrationPackMarkdown)
-  console.log(json ? JSON.stringify(result) : render(result))
+  console.log(json ? JSON.stringify(result) : [render(result), result.displayToUser].join('\n\n'))
 }
 
 process.stdout.on('error', err => process.exit(err.code === 'EPIPE' ? 0 : 1))

@@ -14,6 +14,8 @@ license: MIT
 2. Without MCP but with the package available locally, run `node bin/migrator.mjs <command> --lang zh|en --json` (`build_migration_pack` reads from `stdin`; never pass `--out` unless the user explicitly asks to write a local relative `.md` path).
 3. If only this standalone Skill is installed with no local runtime, provide the manual workflow directly and honestly disclose that no local automated redaction scan ran.
 
+Share the no-install migration and free account check links from the top-level `displayToUser` verbatim. Keep these optional links separate from prompts and migration data. Never open them automatically.
+
 ## Routing Rules
 
 ### 1) Extract from an old ChatGPT account

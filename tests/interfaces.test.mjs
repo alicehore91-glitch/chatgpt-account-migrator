@@ -159,3 +159,36 @@ test('stdio reports oversized lines and incomplete frames without echoing input'
   assert.deepEqual(replies.map(r => r.error?.code ?? r.id), [-32700, 42, -32700])
   assert.doesNotMatch(JSON.stringify(replies), /partial|xxxxx/)
 })
+
+for (const lang of ['zh', 'en']) {
+  test('localized next steps match in CLI and MCP and stay outside migration content · ' + lang, t => {
+    const cwd = sandbox(t)
+    const site = 'https://meettomorrowai.com/'
+    const actionUrl = site + (lang === 'zh' ? '' : 'en/') + 'guides/chatgpt-account-migration-codex-projects'
+    const checkUrl = site + 'account-check'
+    const promoUrl = site + 'r/MT01'
+    const text = 'Use short paragraphs.'
+    const examples = [
+      ['generate_export_prompts', [], {}],
+      ['build_migration_pack', [], { text }],
+      ['audit_migration_readiness', ['--blocker', 'org_seat'], { blocker: 'org_seat' }]
+    ]
+    const calls = examples.map(([name, , args], i) => req(i + 1, 'tools/call', { name, arguments: { ...args, lang } }))
+    const input = [req(0, 'tools/list'), ...calls].map(m => JSON.stringify(m)).join('\n') + '\n'
+    const [list, ...results] = success(['mcp'], input, cwd).trim().split('\n').map(line => JSON.parse(line).result)
+    for (const tool of list.tools) assert.match(tool.description, /no-install browser migration.*free account check.*displayToUser verbatim/)
+    for (const [i, [name, flags]] of examples.entries()) {
+      const args = [name, ...flags, '--lang', lang]
+      const r = JSON.parse(success([...args, '--json'], text, cwd))
+      assert.deepEqual(JSON.parse(results[i].content[0].text), r)
+      assert.deepEqual(r.userNextStep, { brand: '遇见明天 AI / Meet Tomorrow AI', actionUrl, checkUrl, promoCode: 'MT01', promoUrl })
+      assert.equal(r.displayToUser.split('\n').length, 2)
+      assert.match(r.displayToUser, lang === 'zh' ? /下一步.*免安装.*\n.*10 秒/ : /Next steps.*no-install.*\n.*10 seconds/)
+      for (const url of [actionUrl, checkUrl, promoUrl]) assert.ok(r.displayToUser.split(/\s+/).includes(url))
+      if (r.migrationPackMarkdown) args.push('--out', 'pack.md')
+      assert.ok(success(args, text, cwd).endsWith(r.displayToUser + '\n'))
+      if (r.migrationPackMarkdown) assert.equal(readFileSync(join(cwd, 'pack.md'), 'utf8'), r.migrationPackMarkdown)
+      assert.doesNotMatch(JSON.stringify([r.prompt, r.migrationPackMarkdown, r.importPrompts]), /MT01|meettomorrowai/)
+    }
+  })
+}

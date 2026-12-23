@@ -74,6 +74,7 @@ Get-Content -Raw -Encoding utf8 notes.txt | node bin/migrator.mjs build_migratio
 - **同上下文精确去重与 4 类归类：** 相同上下文里的完全重复项自动合并，并启发式归入「身份与背景」「写作与代码风格」「项目规范」「常用工作流」。分类和条目计数均为估算值。
 - **自动分批打包：** `--batch-size` 控制每批（含安全提示头与 `批次 i/N`）的 UTF-16 单元上限，默认 `3000`，范围 `512`–`16000`。超长单条会在 Unicode 代理对安全边界切分，请连同相邻批次一起核对。
 - **CLI 专属 `--out` 防护：** 仅 CLI 支持 `--out`，只允许在当前目录或已有真实子目录下新建相对路径 `.md` 文件（`flag: 'wx'`，POSIX 权限 `0600`），绝不覆盖已有文件，拒绝 `..`、绝对路径、Windows 保留文件名及目录符号链接；终端标准输出仍会打印完整结果。
+- 三个工具的 JSON 和 MCP 结果都包含 `userNextStep` 和本地化的 `displayToUser`。终端另打印两行免安装搬家、免费体检和遇见明天 AI 优惠码 `MT01` 提示。请用 `--out` 保存纯搬家包。提示不会写入该文件或导入导出提示词，也不会自动打开链接。
 - **`--json` 输出结构：** 包含 `migrationPackMarkdown`、`importPrompts`（分批提示词数组）、`checklist`（4 步验收）、`stats`（`estimatedEntries`、`duplicatesRemoved`、`needsBatching`、`batchCount`）、`findings`、`warnings` 与 `redact`。
 
 ### Step 3：人工复核后分批导入新号
