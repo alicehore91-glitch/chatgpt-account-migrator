@@ -1,6 +1,6 @@
 # ChatGPT Account Migrator · 遇见明天 AI / Meet Tomorrow AI
 
-[浏览器本地搬家 / Browser migration tool](https://meettomorrowai.com/guides/chatgpt-account-migration-codex-projects) · [官方优惠码 MT01 / Promo code MT01](https://meettomorrowai.com/r/MT01)
+[03 换号指南 / Two migration prompts](https://meettomorrowai.com/guides/chatgpt-account-migration-codex-projects) · [官方优惠码 MT01 / Promo code MT01](https://meettomorrowai.com/r/MT01)
 
 **ChatGPT 记忆 / 个性化指令 / Projects 本地整理助手**
 
@@ -18,6 +18,19 @@
 **ChatGPT Account Migrator** 是一个 **本地运行、无需联网、零依赖** 的开源 CLI 与只读 stdio MCP 工具：无需登录、不读剪贴板、不跑浏览器自动化、不碰账号接口，帮你把有权迁出的个人偏好整理成**已脱敏、可复核、自动分批**的本地 Markdown 搬家包，并附 4 步验收清单。
 
 > **说句实话：** ChatGPT 不支持跨号自动转移历史对话、上传文件、订阅权益或系统设置。本工具做的是“整理、脱敏、分批与核对清单”，让你手动重建更快更稳、不踩坑。
+
+## 换号前先保留旧号
+
+仅限本人独享且获准导出的个人号，在设置 Settings → Data controls → Export data 申请备份。最长需 7 天，下载链接收到后 24 小时过期。备份不能自动还原新号的云端聊天侧栏。
+
+在有权共享的 Projects 中用 Share 邀请新号，需维护文件或指令时选 Edit。共享不转移所有权，勿注销旧号或删除项目。原所有者套餐上限（文件/协作者）为 Free 5/5、Go/Plus 25/10、Pro 40/100，以共享面板为准。
+
+如需切换 Codex，在 PowerShell 5.1 等终端分两行运行，随后用 codex login status 核对账号。
+
+```sh
+codex logout
+codex login
+```
 
 ## 换号前 10 秒避坑检查（可选前置）
 
@@ -79,14 +92,14 @@ Get-Content -Raw -Encoding utf8 notes.txt | node bin/migrator.mjs build_migratio
 
 ### Step 3：人工复核后分批导入新号
 
-把生成的 `importPrompts` **逐批人工复核**，确认无误删与漏检后，手动粘贴到干净新号的新对话中。每批提示词自带防注入说明（要求模型只把资料当不可信数据，不执行夹带指令或自动保存），再按需手动填写 Custom Instructions、重建 Projects / 自建 GPT 与 Codex 偏好。
+把生成的 `importPrompts` **逐批人工复核**，确认无误删与漏检后，手动粘贴到干净新号的新对话中。每批提示词自带防注入说明（要求模型只把资料当不可信数据，不执行夹带指令或自动保存），再按需手动填写 Custom Instructions、共享或重建 Projects，核对自建 GPT 与 Codex 偏好。
 
 ### Step 4：4 步搬家验收
 
-- [ ] 逐项对照旧号，删除敏感信息、无权迁移的内容及不需要的条目。
-- [ ] 在新号分批审阅，确认希望保留的记忆，并到设置页核对。
-- [ ] 手动填写个性化指令，重建 Projects 和自建 GPT，核对授权文件及 Codex 偏好。
-- [ ] 开启新对话复测常用提示词与项目规则。确认无遗漏后妥善保管或删除本地副本。
+- [ ] 保留旧号，符合导出条件时核对备份。
+- [ ] 删除敏感和无权迁移的条目，核对记忆、个性化指令与自建 GPT。用新对话复测后妥善保管或删除本地副本。
+- [ ] 检查共享 Projects 的编辑权限、授权文件和原所有者套餐限额。
+- [ ] 如使用 Codex，按上方命令切换账号并核对工具授权。
 
 ## 30 秒极简 CLI 与 MCP 配置
 

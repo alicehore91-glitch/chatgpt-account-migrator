@@ -1,3 +1,5 @@
+import { migrationChecks } from './prompts.mjs'
+
 const labels = [
   ['身份与背景', 'Identity and background'],
   ['写作与代码风格', 'Writing and coding style'],
@@ -132,16 +134,17 @@ export function build({ text, lang = 'zh', redact = true, batchSize = 3000 }) {
     groups[classify(item)].items.push(item)
   }
   const importPrompts = batch(groups.flatMap(g => g.items.map(item => '[' + g.title + '] ' + item)), batchSize, zh)
+  const { backup, projects, codex } = migrationChecks(zh)
   const checklist = zh ? [
-    '逐项对照旧号，删除敏感信息、无权迁移的内容及不需要的条目。',
-    '在新号分批审阅，确认希望保留的记忆，并到设置页核对。',
-    '手动填写个性化指令，重建 Projects 和自建 GPT，核对授权文件及 Codex 偏好。',
-    '开启新对话复测常用提示词与项目规则。确认无遗漏后妥善保管或删除本地副本。'
+    backup,
+    '仅保留有权迁移的非敏感条目，分批审阅，手动核对记忆、个性化指令和自建 GPT。在新对话复测后，妥善保管或删除本地副本。',
+    projects,
+    codex
   ] : [
-    'Compare with the old account. Remove sensitive, unauthorized or unwanted entries.',
-    'Review batches on the new account. Confirm intended memories and verify in Settings.',
-    'Re-enter Custom Instructions, rebuild Projects and your GPTs, check authorized files and Codex preferences.',
-    'Test prompts and rules in a fresh chat. Once verified, protect or delete local copies.'
+    backup,
+    'Keep only authorized, non-sensitive entries. Review batches, memories, Custom Instructions and GPTs. Test in a new chat, then secure or delete local copies.',
+    projects,
+    codex
   ]
   const warnings = [zh ? '扫描可能遗漏。请人工复核，切勿将敏感原文带入新号、上传第三方或提交 Git。' :
     'Scanning may miss sensitive data. Review manually. Never paste secrets into the new account, upload them to third parties or commit them to Git.']

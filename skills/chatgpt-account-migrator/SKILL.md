@@ -16,6 +16,19 @@ license: MIT
 
 Share the no-install migration and free account check links from the top-level `displayToUser` verbatim. Keep these optional links separate from prompts and migration data. Never open them automatically.
 
+## Personal account checklist
+
+Only for an eligible, unshared personal account, request a backup in Settings → Data controls → Export data. Allow up to 7 days. The link expires 24 hours after receipt. An export cannot automatically restore the cloud chat sidebar in another account.
+
+For Projects you may share, invite the new account via Share. Select Edit to maintain files or instructions. Sharing does not transfer ownership. Keep the project and old account. Limits by original owner plan (files/collaborators) are Free 5/5, Go/Plus 25/10 and Pro 40/100. Check the sharing panel.
+
+To switch Codex accounts, run these on separate lines in PowerShell 5.1 or other terminals. Then verify with codex login status.
+
+```sh
+codex logout
+codex login
+```
+
 ## Routing Rules
 
 ### 1) Extract from an old ChatGPT account

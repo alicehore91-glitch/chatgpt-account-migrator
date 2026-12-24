@@ -41,10 +41,10 @@ function nextStep(lang = 'zh') {
   const promoCode = 'MT01'
   const promoUrl = site + 'r/' + promoCode
   const displayToUser = zh ? [
-    `下一步 · 免安装浏览器搬家工具 ${actionUrl}`,
+    `下一步 · 免安装换号指南（两段提示词与四步清单） ${actionUrl}`,
     `新号免费体检（约 10 秒） ${checkUrl} · 遇见明天 AI 官方优惠码 ${promoCode} ${promoUrl}`
   ] : [
-    `Next steps · Open the no-install browser migration tool ${actionUrl}`,
+    `Next steps · Open the no-install browser migration guide (two prompts and four checks) ${actionUrl}`,
     `Free new-account check (about 10 seconds) ${checkUrl} · Official Meet Tomorrow AI code ${promoCode} ${promoUrl}`
   ]
   return {

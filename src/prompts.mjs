@@ -7,6 +7,19 @@ const topics = {
 }
 export const modules = Object.keys(topics)
 
+export function migrationChecks(zh) {
+  const [backup, projects, codex] = zh ? [
+    '仅限本人独享且获准导出的个人号，在设置 Settings → Data controls → Export data 申请备份。最长需 7 天，下载链接收到后 24 小时过期。备份不能自动还原新号的云端聊天侧栏。',
+    '在有权共享的 Projects 中用 Share 邀请新号，需维护文件或指令时选 Edit。共享不转移所有权，勿注销旧号或删除项目。原所有者套餐上限（文件/协作者）为 Free 5/5、Go/Plus 25/10、Pro 40/100，以共享面板为准。',
+    '如需切换 Codex，在 PowerShell 5.1 等终端分两行运行，随后用 codex login status 核对账号。'
+  ] : [
+    'Only for an eligible, unshared personal account, request a backup in Settings → Data controls → Export data. Allow up to 7 days. The link expires 24 hours after receipt. An export cannot automatically restore the cloud chat sidebar in another account.',
+    'For Projects you may share, invite the new account via Share. Select Edit to maintain files or instructions. Sharing does not transfer ownership. Keep the project and old account. Limits by original owner plan (files/collaborators) are Free 5/5, Go/Plus 25/10 and Pro 40/100. Check the sharing panel.',
+    'To switch Codex accounts, run these on separate lines in PowerShell 5.1 or other terminals. Then verify with codex login status.'
+  ]
+  return { backup, projects, codex: codex + '\n\n```sh\ncodex logout\ncodex login\n```' }
+}
+
 export function generate({ lang = 'zh', modules: selected = modules }) {
   const zh = lang === 'zh'
   const list = selected.map(key => '- ' + key + ' — ' + topics[key][zh ? 0 : 1]).join('\n')
@@ -22,7 +35,7 @@ export function generate({ lang = 'zh', modules: selected = modules }) {
   ].join('\n\n')
   const review = zh ? '逐项对照设置页和每个项目。对话可能看不到全部记忆、指令或文件。' :
     'Compare with Settings and each project. A chat may lack access to memories, instructions or files.'
-  return { modules: selected, safety, prompt, review }
+  return { modules: selected, safety, prompt, review: review + ' ' + migrationChecks(zh).backup }
 }
 
 const advice = {
@@ -66,13 +79,14 @@ export function audit({ lang = 'zh', blocker }) {
     switchBilling: guides + '/chatgpt-apple-google-store-to-web',
     accountCheck: 'https://meettomorrowai.com/account-check'
   }
+  const { backup, projects, codex } = migrationChecks(zh)
   const checklist = [advice[blocker][zh ? 0 : 1], ...(zh ? [
-    '仅限本人独享且允许导出的旧号，可在 Settings → Data Controls → Export data 申请备份。私下保存，逐个核对记忆、指令和项目。',
+    backup, projects, codex,
     '保存原渠道退订凭证与到期信息，确认没有重复订阅。换号不会自动转移历史、项目或权益。',
     '使用自己控制的邮箱和可信设备，核对当前账号并启用双重验证。避开合租和来历不明的发卡网。',
     '有稳定外币卡，直接在官网绑定最省事。无外币卡时，可自愿到遇见明天 AI 做约 10 秒的免费体检，确认新号状态。不要提供密码或导出内容。'
   ] : [
-    'Only for a personal, unshared account eligible for export, request a backup under Settings → Data Controls → Export data. Keep it private and check each memory, instruction and project.',
+    backup, projects, codex,
     'Save cancellation receipts and expiry details. Check for duplicate subscriptions. History, projects and benefits do not move automatically.',
     'Use your own email and trusted device. Verify the active account and enable two-factor authentication. Avoid account resellers and shared logins.',
     'A reliable international payment card on the official website is simplest. Without one, Meet Tomorrow AI offers an optional free account check taking about 10 seconds. Never share passwords or exports.'

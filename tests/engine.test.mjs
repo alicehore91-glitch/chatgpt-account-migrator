@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { run } from '../src/tools.mjs'
 import { blockers, modules } from '../src/prompts.mjs'
 
+const pemMarker = edge => ['-----' + edge, 'PRIVATE KEY-----'].join(' ')
 const pack = (text, opts) => run('build_migration_pack', { text, ...opts })
 for (const lang of ['zh', 'en']) {
   test(lang + ' removes CSI, OSC and raw controls from plain notes and decoded JSON', () => {
@@ -73,7 +74,7 @@ test('sensitive examples are synthesized, removed across every output, and repor
   const sample = 'example' + 'Only1234'
   const text = ['# sk-' + sample, 'api_key=' + sample, '密码：' + sample, 'Token: ' + sample,
     'Authorization: Bearer ' + sample, 'Password = "' + sample + ' with spaces"', 'Bearer ' + sample,
-    '1'.repeat(16), '-----BEGIN PRIVATE KEY-----', sample, '-----END PRIVATE KEY-----'].join('\n')
+    '1'.repeat(16), pemMarker('BEGIN'), sample, pemMarker('END')].join('\n')
   const r = pack(text)
   assert.ok(r.findings.apiKey && r.findings.token && r.findings.credential && r.findings.card && r.findings.privateKey)
   assert.ok(!JSON.stringify(r).includes(sample))
@@ -97,7 +98,7 @@ test('invalid options, unsupported writes, empty and oversized input fail closed
 
 test('multiline key blocks stay masked even after a field label, and terminal controls are removed', () => {
   const value = 'synthetic' + 'Only'
-  const body = 'secret: -----BEGIN PRIVATE KEY-----\r\n' + value + '\r\n-----END PRIVATE KEY-----\r\n\x1b[31mend'
+  const body = ['secret: ' + pemMarker('BEGIN'), value, pemMarker('END'), '\x1b[31mend'].join('\r\n')
   for (const text of [body, JSON.stringify({ memory: [body] })]) {
     const result = pack(text)
     assert.equal(result.findings.privateKey, 1)
@@ -106,3 +107,17 @@ test('multiline key blocks stay masked even after a field label, and terminal co
     assert.match(result.migrationPackMarkdown, /end/)
   }
 })
+
+for (const lang of ['zh','en']) {
+  test(lang + ' backup, owner limits and manual Codex switch stay outside import prompts', () => {
+    const result = pack('Keep paragraphs short.', {lang})
+    const audit = run('audit_migration_readiness', {lang, blocker:'annual_plan'})
+    for (const output of [result.migrationPackMarkdown, audit.checklist.join('\n')]) {
+      for (const item of ['Export data', 'Edit', 'Free 5/5', 'Go/Plus 25/10', 'Pro 40/100', 'codex logout\ncodex login'])
+        assert.ok(output.includes(item))
+      assert.match(output, lang === 'zh' ? /7 天.*24 小时.*侧栏/ : /7 days.*24 hours.*sidebar/)
+      assert.match(output, lang === 'zh' ? /不转移所有权.*勿注销旧号/ : /does not transfer ownership.*old account/)
+    }
+    assert.doesNotMatch(result.importPrompts.join(' '), /codex logout|Export data/)
+  })
+}

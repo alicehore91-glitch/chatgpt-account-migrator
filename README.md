@@ -1,6 +1,6 @@
 # ChatGPT Account Migrator · 遇见明天 AI / Meet Tomorrow AI
 
-[浏览器本地搬家 / Browser migration tool](https://meettomorrowai.com/guides/chatgpt-account-migration-codex-projects) · [官方优惠码 MT01 / Promo code MT01](https://meettomorrowai.com/r/MT01)
+[03 换号指南 / Two migration prompts](https://meettomorrowai.com/guides/chatgpt-account-migration-codex-projects) · [官方优惠码 MT01 / Promo code MT01](https://meettomorrowai.com/r/MT01)
 
 本地运行、无需联网、零依赖的 MIT 开源工具（Node.js 20+ CLI & 只读 stdio MCP Server），帮从合租号、成品号或苹果/谷歌内购锁死中脱身的用户安全换号。
 4 步完成 ChatGPT 记忆（Memory）、个性化指令（Custom Instructions）、Projects 规范、自建 GPT 与 Codex 偏好的提取、敏感密钥预扫脱敏、自动分批打包与逐项验收。
@@ -11,6 +11,19 @@
 Switching ChatGPT accounts should not mean losing months of tuned Memory, Custom Instructions, Projects rules, custom GPT prompts, and Codex preferences. **ChatGPT Account Migrator** turns what you choose to bring over into a sanitized, batched local Markdown pack and a four-step verification checklist—with zero runtime dependencies, zero network calls, no browser automation, no clipboard access, and no account login.
 
 > **Honest scope:** ChatGPT does not automatically transfer conversation history, uploaded files, subscriptions, or settings between accounts. This tool prepares structured prompts and local review packs so you can rebuild what matters manually and safely.
+
+## Before switching personal accounts
+
+Only for an eligible, unshared personal account, request a backup in Settings → Data controls → Export data. Allow up to 7 days. The link expires 24 hours after receipt. An export cannot automatically restore the cloud chat sidebar in another account.
+
+For Projects you may share, invite the new account via Share. Select Edit to maintain files or instructions. Sharing does not transfer ownership. Keep the project and old account. Limits by original owner plan (files/collaborators) are Free 5/5, Go/Plus 25/10 and Pro 40/100. Check the sharing panel.
+
+To switch Codex accounts, run these on separate lines in PowerShell 5.1 or other terminals. Then verify with codex login status.
+
+```sh
+codex logout
+codex login
+```
 
 ## Quick Start (4-Step Migration)
 
@@ -62,14 +75,14 @@ Get-Content -Raw -Encoding utf8 notes.txt | node bin/migrator.mjs build_migratio
 
 ### Step 3 — Paste reviewed batches into your new account
 
-Review each generated batch carefully before pasting it manually into a fresh chat on your new account. Every batch includes an anti-injection reminder telling the model to treat the notes as untrusted data. Re-enter Custom Instructions, rebuild Projects and custom GPTs, verify authorized files, and restore Codex preferences manually.
+Review each generated batch carefully before pasting it manually into a fresh chat on your new account. Every batch includes an anti-injection reminder telling the model to treat the notes as untrusted data. Re-enter Custom Instructions, share or rebuild Projects, check custom GPTs, verify authorized files, and restore Codex preferences manually.
 
 ### Step 4 — Verify with the 4-step checklist
 
-1. Compare with the old account and remove sensitive, unauthorized, or unwanted entries.
-2. Review batches on the new account, confirm intended memories, and verify them in Settings.
-3. Re-enter Custom Instructions, rebuild Projects and your GPTs, and check authorized files and Codex preferences.
-4. Test familiar prompts and project rules in a fresh chat, then protect or delete local copies once verified.
+1. Keep access to your old account and check the backup if eligible.
+2. Remove sensitive or unauthorized entries. Verify memories, Custom Instructions and GPTs in Settings and test a fresh chat. Protect or delete local copies.
+3. Check shared Projects, editing rights and authorized files under the original owner’s limits.
+4. If you use Codex, switch accounts as shown above and review tool access.
 
 ## 30-Second Local MCP & Skill Setup
 
